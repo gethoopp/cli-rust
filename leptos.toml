@@ -1,0 +1,5 @@
+name = "quraan-cli"
+output-name = "quraan-cli"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+site-addr = "127.0.0.1:3000"
