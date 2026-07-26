@@ -1,8 +1,6 @@
 use serde::Deserialize;
 use serde::Serialize;
 
-
-
 #[derive(Debug, Deserialize)]
 pub struct AyahResponse {
     pub code: u32,
@@ -10,7 +8,7 @@ pub struct AyahResponse {
     pub data: AyahDetail,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct AyahDetail {
     pub number: u32,
     pub text: String,
@@ -19,7 +17,7 @@ pub struct AyahDetail {
     pub number_in_surah: u32,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SurahInfo {
     pub number: u32,
@@ -29,14 +27,14 @@ pub struct SurahInfo {
     pub number_of_ayahs: u32,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct SurahResponse {
     pub code: u32,
     pub status: String,
     pub data: SurahData,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SurahData {
     pub number: u32,
@@ -47,7 +45,7 @@ pub struct SurahData {
     pub ayahs: Vec<AyahInSurah>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct AyahInSurah {
     pub number: u32,
     pub text: String,
@@ -58,9 +56,6 @@ pub struct AyahInSurah {
 pub struct QuranService {
     pub base_url: String,
 }
-
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

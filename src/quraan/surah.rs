@@ -2,6 +2,12 @@
 use crate::models::surah_models::{AyahResponse, SurahResponse};
 pub use crate::models::surah_models::QuranService;
 
+impl Default for QuranService {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl QuranService {
     pub fn new() -> Self {
         Self {

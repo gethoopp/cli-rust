@@ -35,7 +35,10 @@ enum Commands {
         keyword: String
     },
     
-    Tui
+    Tui,
+
+    /// AI Agent chat interface
+    Agent
 }
 
 #[tokio::main]
@@ -76,6 +79,11 @@ async fn main() {
         Commands::Tui => {
             if let Err(e) = tui::run_tui().await {
                 eprintln!("Error running TUI: {}", e);
+            }
+        },
+        Commands::Agent => {
+            if let Err(e) = tui::agent::run_agent_ui().await {
+                eprintln!("Error running Agent UI: {}", e);
             }
         }
     }

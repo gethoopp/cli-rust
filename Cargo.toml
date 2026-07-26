@@ -4,36 +4,72 @@ version = "0.1.0"
 edition = "2021"
 
 [lib]
+name = "quraan_cli"
 path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
 
 [[bin]]
 name = "quraan-cli"
 path = "src/main.rs"
+required-features = ["cli"]
 
 [[bin]]
 name = "quraan-server"
 path = "src/server.rs"
+required-features = ["web"]
 
+# ─── Feature Flags ────────────────────────────────────────────
+[features]
+# Aktifkan untuk binary CLI (ratatui TUI, clap, dll)
+cli = [
+    "dep:clap",
+    "dep:ratatui",
+    "dep:crossterm",
+    "dep:atty",
+    "dep:strum",
+    "dep:strum_macros",
+]
+
+# Aktifkan untuk web server Leptos + Axum
+web = [
+    "dep:leptos",
+    "dep:leptos_axum",
+    "dep:leptos_meta",
+    "dep:leptos_router",
+    "dep:axum",
+    "dep:tower",
+    "dep:tower-http",
+    "dep:tw_merge",
+]
+
+# ─── Core dependencies (selalu ada, termasuk saat build Flutter FFI) ───
 [dependencies]
-clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-reqwest = { version = "0.11", features = ["json"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+openssl = { version = "0.10", features = ["vendored"] }
 tokio = { version = "1", features = ["full"] }
 anyhow = "1"
-ratatui = "0.30.0"
-crossterm = "0.29.0"
-strum = "0.28.0"
-atty = "0.2"
-leptos = "0.8.17"
-leptos_axum = "0.8"
-leptos_meta = "0.8.6"
-leptos_router = "0.8.12"
-strum_macros = "0.26"
-tw_merge = "0.1.20"
-axum = "0.8"
-tower = "0.5"
-tower-http = { version = "0.6", features = ["fs", "cors"] }
+evalexpr = "12"
+
+# ─── CLI-only dependencies (optional) ─────────────────────────
+clap = { version = "4", features = ["derive"], optional = true }
+ratatui = { version = "0.30.0", optional = true, default-features = false, features = ["crossterm"] }
+crossterm = { version = "0.29.0", optional = true }
+atty = { version = "0.2", optional = true }
+strum = { version = "0.28.0", optional = true }
+strum_macros = { version = "0.26", optional = true }
+
+# ─── Web-only dependencies (optional) ─────────────────────────
+leptos = { version = "0.8.17", optional = true }
+leptos_axum = { version = "0.8", optional = true }
+leptos_meta = { version = "0.8.6", optional = true }
+leptos_router = { version = "0.8.12", optional = true }
+axum = { version = "0.8", optional = true }
+tower = { version = "0.5", optional = true }
+tower-http = { version = "0.6", features = ["fs", "cors"], optional = true }
+tw_merge = { version = "0.1.20", optional = true }
+termwiz = "0.23.3"
 
 [profile.release]
-opt-level = "z" 
+opt-level = "z"

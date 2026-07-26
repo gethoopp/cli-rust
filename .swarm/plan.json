@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Al-Karimah AI Agent Terminal UI",
+  "swarm": "default",
+  "current_phase": 1,
+  "phases": [
+    {
+      "id": 1,
+      "name": "Setup: Fix ratatui feature dan buat AI Agent UI",
+      "status": "complete",
+      "tasks": [
+        {
+          "id": "1.0",
+          "phase": 1,
+          "status": "completed",
+          "size": "small",
+          "description": "Fix Cargo.toml: ubah ratatui features dari [\"termwiz\"] ke [\"crossterm\"] agar CrosstermBackend bisa digunakan (existing TUI juga membutuhkan ini)",
+          "depends": [],
+          "acceptance": "Cargo.toml diubah, ratatui memiliki feature crossterm, existing code bisa compile",
+          "files_touched": []
+        },
+        {
+          "id": "1.1",
+          "phase": 1,
+          "status": "completed",
+          "size": "medium",
+          "description": "Buat file src/tui/agent.rs — implementasi AI agent-style chat UI dengan ratatui. Fitur: header 'al-karimah' dengan aksen cyan, area chat messages dengan scroll ke bawah otomatis, input bar dengan prompt '> ', welcome message dari assistant, user message muncul saat Enter, assistant reply placeholder 'Maaf, saya masih dalam tahap pengembangan...', Ctrl+Q untuk quit, Esc untuk clear input",
+          "depends": [],
+          "acceptance": "File src/tui/agent.rs berfungsi dan menampilkan UI terminal bergaya AI agent dengan judul al-karimah",
+          "files_touched": []
+        },
+        {
+          "id": "1.2",
+          "phase": 1,
+          "status": "completed",
+          "size": "small",
+          "description": "Update src/tui/mod.rs — tambahkan pub mod agent untuk mengekspos modul agent",
+          "depends": [],
+          "acceptance": "Modul agent dapat diakses via tui::agent",
+          "files_touched": []
+        },
+        {
+          "id": "1.3",
+          "phase": 1,
+          "status": "completed",
+          "size": "small",
+          "description": "Update src/main.rs — tambahkan subcommand Agent di enum Commands yang memanggil tui::agent::run_agent_ui()",
+          "depends": [],
+          "acceptance": "Perintah 'cargo run --features cli -- agent' menjalankan UI agent al-karimah",
+          "files_touched": []
+        }
+      ]
+    }
+  ],
+  "migration_status": "native"
+}

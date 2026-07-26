@@ -1,3 +1,5 @@
+pub mod agent;
+
 use std::io;
 use ratatui::{
     backend::CrosstermBackend,
@@ -15,9 +17,16 @@ use crossterm::{
 use crate::quraan::surah::QuranService;
 
 pub async fn run_tui() -> io::Result<()> {
+    if !atty::is(atty::Stream::Stdout) {
+        eprintln!("Error: TUI requires a terminal. Please run in an interactive terminal.");
+        eprintln!("Hint: If running in VS Code, try opening an external terminal.");
+        return Ok(());
+    }
+
     enable_raw_mode()?;
     let backend = CrosstermBackend::new(std::io::stdout());
     let mut terminal = Terminal::new(backend)?;
+    execute!(terminal.backend_mut(), EnterAlternateScreen)?;
 
     let service = QuranService::new();
     let mut current_surah: u32 = 1;

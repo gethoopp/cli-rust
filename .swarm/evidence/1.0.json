@@ -1,0 +1,15 @@
+{
+  "taskId": "1.0",
+  "required_gates": [
+    "reviewer",
+    "test_engineer"
+  ],
+  "turbo": true,
+  "gates": {
+    "reviewer": {
+      "sessionId": "ses_192a44f4fffeKbIHx1LU0qXJrr",
+      "timestamp": "2026-05-28T08:34:28.734Z",
+      "agent": "reviewer"
+    }
+  }
+}

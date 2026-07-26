@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "d6672417-efd0-45a2-bcd9-ebe178b7536b",
+  "receipt_type": "approved",
+  "verdict": "approved",
+  "reviewer": {
+    "agent": "curator"
+  },
+  "reviewed_at": "2026-05-28T07:03:45.858Z",
+  "scope_fingerprint": {
+    "hash": "6b60c18724ef2da17ac06fd61e3e60f10107df552a44dc907f7d29366b2c5ff1",
+    "scope_description": "curator-init-briefing",
+    "content_length": 376
+  },
+  "checked_aspects": [
+    "knowledge_entries",
+    "prior_phase_summaries",
+    "contradiction_detection"
+  ],
+  "validated_claims": [
+    "knowledge_entries_reviewed: 0",
+    "prior_phases_covered: 0",
+    "contradictions: 0"
+  ]
+}

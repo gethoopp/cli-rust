@@ -228,3 +228,142 @@ crossterm = "0.29"                               # Terminal handling
 4. **Error Handling** - `Result<T, E>` dan `?` operator
 5. **Derive Macros** - Auto-generate trait implementations
 6. **Serde** - JSON serialization/deserialization dengan `#[derive(Deserialize)]`
+
+---
+
+## FFI Integration (Flutter)
+
+Library ini bisa diintegrasikan dengan Flutter menggunakan FFI (Foreign Function Interface).
+
+### Build FFI Library
+
+```bash
+# macOS / iOS
+cargo build --release
+# Library akan ada di: target/release/libquraan_cli.dylib
+
+# Linux
+cargo build --release
+# Library akan ada di: target/release/libquraan_cli.so
+
+# Windows
+cargo build --release
+# Library akan ada di: target/release/quraan_cli.dll
+```
+
+### FFI Functions
+
+| Function | Description |
+|----------|-------------|
+| `quran_init()` | Initialize QuranService, return pointer |
+| `get_surah(ptr, surah)` | Get surah data, return JSON string |
+| `get_ayah(ptr, surah, ayah)` | Get specific ayah, return JSON string |
+| `c_string_free(ptr)` | Free C string memory |
+| `quran_free(ptr)` | Free QuranService memory |
+
+### Flutter Integration Example
+
+```dart
+import 'dart:ffi';
+import 'dart:io';
+
+typedef QuranInitNative = Pointer<Void> Function();
+typedef QuranInit = Pointer<Void> Function();
+
+typedef GetSurahNative = Pointer<Utf8> Function(Pointer<Void>, Uint32);
+typedef GetSurah = Pointer<Utf8> Function(Pointer<Void>, int);
+
+typedef CStringFreeNative = Void Function(Pointer<Utf8>);
+typedef CStringFree = void Function(Pointer<Utf8>);
+
+typedef QuranFreeNative = Void Function(Pointer<Void>);
+typedef QuranFree = void Function(Pointer<Void>);
+
+class QuraanFFI {
+  late DynamicLibrary _lib;
+  late QuranInit _quranInit;
+  late GetSurah _getSurah;
+  late CStringFree _cStringFree;
+  late QuranFree _quranFree;
+  
+  Pointer<Void> _service = nullptr;
+
+  QuraanFFI() {
+    if (Platform.isMacOS || Platform.isIOS) {
+      _lib = DynamicLibrary.open('libquraan_cli.dylib');
+    } else if (Platform.isLinux) {
+      _lib = DynamicLibrary.open('libquraan_cli.so');
+    } else if (Platform.isWindows) {
+      _lib = DynamicLibrary.open('quraan_cli.dll');
+    }
+
+    _quranInit = _lib
+        .lookup<NativeFunction<QuranInitNative>>('quran_init')
+        .asFunction();
+    _getSurah = _lib
+        .lookup<NativeFunction<GetSurahNative>>('get_surah')
+        .asFunction();
+    _cStringFree = _lib
+        .lookup<NativeFunction<CStringFreeNative>>('c_string_free')
+        .asFunction();
+    _quranFree = _lib
+        .lookup<NativeFunction<QuranFreeNative>>('quran_free')
+        .asFunction();
+  }
+
+  void init() {
+    _service = _quranInit();
+  }
+
+  String getSurah(int surahNumber) {
+    final result = _getSurah(_service, surahNumber);
+    final json = result.toDartString();
+    _cStringFree(result);
+    return json;
+  }
+
+  void dispose() {
+    if (_service != nullptr) {
+      _quranFree(_service);
+      _service = nullptr;
+    }
+  }
+}
+
+// Usage
+void main() {
+  final quraan = QuraanFFI();
+  quraan.init();
+  
+  final surah1 = quraan.getSurah(1);
+  print(surah1); // JSON string
+  
+  quraan.dispose();
+}
+```
+
+### JSON Response Format
+
+**Surah Response:**
+```json
+{
+  "number": 1,
+  "name": "الفاتحة",
+  "englishName": "Al-Faatiha",
+  "numberOfAyahs": 7,
+  "ayahs": [
+    {"number": 1, "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "numberInSurah": 1},
+    ...
+  ]
+}
+```
+
+### Notes
+
+1. **Memory Management**: Selalu panggil `c_string_free` dan `quran_free` untuk menghindari memory leak
+2. **Thread Safety**: FFI calls harus dilakukan di main isolate (atau gunakan ffi_call di secondary isolate)
+3. **Platform Paths**: Letakkan library di folder yang sesuai:
+   - Android: `android/app/src/main/jniLibs/`
+   - iOS: `ios/Frameworks/`
+   - macOS: Bundle resources atau `@executable_path/../Frameworks/`
+4. **Alternative**: Untuk embedded terminal, gunakan package `flutter_pty` yang lebih mudah diintegrasikan

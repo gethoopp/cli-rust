@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "d6672417-efd0-45a2-bcd9-ebe178b7536b",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:03:45.858Z",
+      "scope_hash": "6b60c18724ef2da17ac06fd61e3e60f10107df552a44dc907f7d29366b2c5ff1",
+      "agent": "curator",
+      "filename": "2026-05-28-d6672417-efd0-45a2-bcd9-ebe178b7536b.json"
+    },
+    {
+      "id": "cd1609d4-5543-4344-ac82-1bec67451f1c",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:37:28.735Z",
+      "scope_hash": "f7a8796262f31b99a887b06e22dd792fdbad15c332a88e4edcfa493c62629279",
+      "agent": "curator",
+      "filename": "2026-05-28-cd1609d4-5543-4344-ac82-1bec67451f1c.json"
+    },
+    {
+      "id": "fe180500-ce97-464a-a037-350c58fd3e96",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:38:53.361Z",
+      "scope_hash": "f7a8796262f31b99a887b06e22dd792fdbad15c332a88e4edcfa493c62629279",
+      "agent": "curator",
+      "filename": "2026-05-28-fe180500-ce97-464a-a037-350c58fd3e96.json"
+    },
+    {
+      "id": "875a455a-15ae-4ef0-980f-7f8d3dfa6ed7",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:39:07.171Z",
+      "scope_hash": "f7a8796262f31b99a887b06e22dd792fdbad15c332a88e4edcfa493c62629279",
+      "agent": "curator",
+      "filename": "2026-05-28-875a455a-15ae-4ef0-980f-7f8d3dfa6ed7.json"
+    },
+    {
+      "id": "53abb6f1-1e1b-49db-b491-586575401aa5",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:41:35.636Z",
+      "scope_hash": "f7a8796262f31b99a887b06e22dd792fdbad15c332a88e4edcfa493c62629279",
+      "agent": "curator",
+      "filename": "2026-05-28-53abb6f1-1e1b-49db-b491-586575401aa5.json"
+    },
+    {
+      "id": "b9adb956-1562-43eb-883b-327c6c69700a",
+      "verdict": "approved",
+      "reviewed_at": "2026-05-28T07:42:10.045Z",
+      "scope_hash": "f7a8796262f31b99a887b06e22dd792fdbad15c332a88e4edcfa493c62629279",
+      "agent": "curator",
+      "filename": "2026-05-28-b9adb956-1562-43eb-883b-327c6c69700a.json"
+    }
+  ]
+}
